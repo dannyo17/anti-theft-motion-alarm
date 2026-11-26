@@ -1,0 +1,22 @@
+# systemd unit - runs the alert server on boot.
+# Install:
+#   sudo cp alarm-server.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now alarm-server
+#   journalctl -u alarm-server -f      # watch alerts live
+[Unit]
+Description=Anti-Theft Motion Alarm server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/anti-theft-motion-alarm/raspberry-pi
+Environment=API_TOKEN=change-me-to-a-long-random-string
+Environment=ALERT_SOUND_CMD=aplay /home/pi/siren.wav
+# Environment=ALERT_WEBHOOK_URL=https://ntfy.sh/your-private-topic
+ExecStart=/home/pi/anti-theft-motion-alarm/raspberry-pi/.venv/bin/python server.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

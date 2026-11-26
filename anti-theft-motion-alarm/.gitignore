@@ -1,0 +1,25 @@
+# Secrets
+firmware/AntiTheftAlarm/secrets.h
+.env
+
+# Build outputs
+firmware/test/test_runner
+build/
+*.bin
+*.elf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Runtime data
+*.db
+trials*.csv
+!tools/trials_template.csv
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
